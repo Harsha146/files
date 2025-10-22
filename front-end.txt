@@ -1,0 +1,495 @@
+
+********************************************************  GIT **********************************************************
+
+https://github.com/Harsha146/git.git
+
+echo "# git" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Harsha146/git.git
+git push -u origin main
+
+git remote add origin https://github.com/Harsha146/git.git
+git branch -M main
+git push -u origin main
+
+linux BASICS:
+
+TO CREATE FIELS 
+
+
+touch madhu 
+touch <fname>
+touch file1 file2 file3 ...file-n
+
+TO CREATE DIRECTORY:
+mkdir <dir>
+mkdir dir1 dir2 dir3 
+pwd
+    - /c/Users/Dell/Desktop/27may25
+Delete  
+rm -rf fname/dirname
+
+TO view:
+ls
+ll
+ls -lrth 
+ls -la 
+
+cd dirname
+cd ..
+=============================================================
+clear 
+ctrl + L 
+
+
+cat <fname>
+history
+=====================================
+
+git init  ---> empty repo 
+
+
+git config --global user.name "KIRAN MADHU"
+git config --global user.email "kiranmadhu@gmail.com"
+
+touch file1
+
+git status -- red (untracked)
+git add fname 
+git status  --> green 
+git commit -m "msg" fname
+
+
+===============
+GH/BITBUCKET  ACCOUNT :
+
+ab.manikanta79@gmail.com
+ab.manikanta79
+Manikantadevops1
+
+=====================
+B16PROJECTREPO 
+
+git clone https://github.com/devopstraininghub/b16projectrepo.git
+
+ll ---> b16projectrepo
+
+cd b16projectrepo
+
+touch files 
+git status ---> red 
+
+git add .  ---> green 
+
+git commit  --> cid 
+
+git status 
+
+git log 
+
+git push 
+
+-----> 
+
+==============================
+
+Working as a Team in Project :
+
+git clone https://github.com/devopstraininghub/b16projectrepo.git
+
+ls
+cd b16projectrepo
+touch Ramani 
+git add .
+git status
+git commit -m "Ramani commit" 
+git log
+git push 
+=========================
+git pull --rebase 
+git push 
+================================
+
+GIT BRANCH :
+
+git branch
+git branch <br.name> 
+git checkout <br.name> 
+
+git checkout -b <br.name>
+
+---
+---
+
+git checkout main/master
+git merge <br.name> 
+
+git branch -d <br.name> 
+git branch -D <br.name> 
+=========
+
+
+git push https://github.com/devopstraininghub/b16projectrepo.git <br.name> 
+
+
+git push origin brname
+
+git push origin -d 
+
+
+======
+https://www.linkedin.com/posts/madhukiran-gorekar_%F0%9D%90%86%F0%9D%90%A2%F0%9D%90%AD-%F0%9D%90%9A%F0%9D%90%A7%F0%9D%90%9D-%F0%9D%90%86%F0%9D%90%A2%F0%9D%90%AD%F0%9D%90%87%F0%9D%90%AE%F0%9D%90%9B-ugcPost-7214915088665694208-L_gI?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAAOaZKYBgHqqOuWNEMewLeHAlTGV2Ykkh5A
+
+
+================
+
+git - git hub 
+
+Branch : 
+
+======================================================
+
+WINDOWS - notepad , notepad++ , vscode 
+LINUX:  vi/vim , nano 
+
+======
+VIM/ VI editor:
+--
+
+vim madhufile
+--------
+esc -- i   --- > insert mode 
+....
+.... data - xyx 
+....
+
+
+esc :w  (save)
+
+esc :q  (quit) 
+or
+esc :wq
+or
+esc :q!
+
+==================================
+
+git cherry-pic cid 
+
+
+==================
+
+git branch -r 
+git branch -a 
+git checkout branch --
+
+git pull request / merge request . 
+How to raise PR and How to review ?
+
+==================================================
+
+git merge <br.name> 
+PR (Pull Requests) 
+
+fork - open source project contribution
+
+==============
+
+
+protecting main branch 
+
+==========
+
+FILTERING:
+
+git log --oneline 
+git log --oneline -n 
+git log --author kiran
+git log --since "06-03-2025"
+
+This option filters the commits to only show those that were made after the specified date
+The date format used here is "MM-DD-YYYY"
+
+======================
+git config --global user.user mcuser
+git config --global user.email mcuser@gmail.com
+git config --list 
+
+========================
+
+Alias 
+-----
+git status  ---> git s 
+
+
+git config --global alias.s "status"
+git config --global alias.s "status"
+git s
+
+git log
+git config --global alias.l "log"
+git l
+
+
+git log --oneline
+git config --global alias.lo "log --oneline"
+git lO
+ 
+======
+git config --global --unset alias.s
+
+==============================
+
+amend
+-----
+git commit --amend -m "label" -m "label2" -m "label3"
+
+====================================
+========================
+git config --list 
+
+========================
+
+============================
+
+amend
+-----
+git commit --amend -m "label" -m "label2" -m "label3"
+
+====================================
+only for modified files :
+
+git commit -am "messgae"
+
+=======================================
+
+revert
+------
+
+git revert <cid>
+
+======================================  
+git reset :
+
+git reset HEAD fname ---> staging to WS 
+
+git reset --soft cid (n-1)  ----> LR to Staging
+
+git reset --mixed cid (n-1) ----> LR to Workspace 
+
+
+=============================
+Rebase
+
+git rebase <branch>
+git rebase -i HEAD~5
+==========================
+
+TAG :
+
+git tag 
+
+git tag <tag.name>
+git checkout <tag.name>
+
+git push origin <t.name>
+
+git tag -d <t.name>
+
+git push origin -d  <t.name>
+
+======
+git pull => git fetch+git merge origin
+git pull --rebase
+
+======
+stash
+
+git stash list
+git stash save "label"
+
+copy
+git stash apply
+
+cut
+git stash pop
+
+Drop -delete
+git stash drop
+
+=====
+
+git clean -n
+git clean -f
+
+*********************************  HTML  **************************************      
+Headings, Paragraph, table, list, semitrics, image, anchor, code, inline block, styles, css, fev, comments, forms, media, canvas, svg, iframes
+
+******************************* CSS  *************************************
+1996
+
+selectors,position,grid,flex-box,animation,media Queries,Transision,colors,units,link,bootstrap,
+
+Units
+Absolute and relative
+Absolute
+->pixel,cm,mm,in,pt,pc
+
+->em, %, vw, vh,
+
+:root{
+    --app-color: red;
+}
+ 
+ var(--app-color)
+
+@media(prefers-reduced-motion: reduce){
+    *{
+    animation: non !important
+    transition: none !important
+    }
+}
+
+const btnTheme = doc.getElementById("id")
+const htmlTag = doc.documentElement
+btnTheme.addEventListener("click",()=>{
+    if(htmlTag.getAttribute("data-bs-theme")==="dark"){
+    htmlTag.setAttribute("data-bs-theme",light);
+    }else{
+    htmlTag.setAttribute("data-bs-theme","dark");
+    }
+});
+**************************************  JAVASCRIPT  *******************************   
+semitrics
+units
+localstorage, session storage and cookies
+hoisting
+bouncing and thotting
+== and ===
+console.log([] ===[])
+console.log([1,2]+[3,4]) ->output
+
+const reverseString = (s)=>{
+let result = "";
+for(let i=s.length-1;i>=0;i--)
+result +=s[i]
+return result
+}
+let str = "Rajagopal"
+console.log(reverseString(str))
+
+const arr=[1,2,5,3,7,5,8,1,4,0]
+const result = Set([..arr])
+console.log(result)
+
+
+const findUnique= (a)=>{
+	let freq = {};
+	for(let i=0;i<a.length;i++){
+if(freq[a[i]] ===1)
+continue;
+else{
+result.push(a[i])
+freq[a[i]] = 1
+}
+}
+return result;
+}
+const arr=[1,2,5,3,7,5,8,1,4,0]
+console.log(findUnique(arr))
+
+
+
+*****************************************************  React Js  *****************************************************
+ 
+
+
+
+npx create-react-app <project-name>
+npm start
+
+npm crete vite@latest
+npm run dev
+
+npm i bootstrap
+npm i reacr-router-dom
+
+json i Json-server
+npm install -g json-server
+json-server --watch data/db.json --port 8000
+
+
+
+
+
+*****************************************************  Redux  *****************************************************
+
+
+-> Redux is an open -source js library for state management.
+-> Redux is a predicatable state container of js application.
+-> It is used for any js application such as angular, vue,...etc
+
+npm i redux react-redux
+(legacy_createStore)
+npm i @reduxjs/toolkit (configureStore)
+npm i redux-logger
+npm i axios redux-thunk
+
+store - that holds the state of your application
+Action -> describe the changes in the state of the application
+Reducer -> actually carries out the state transition depending on the action
+
+**********************TypeScript**************
+
+npm init
+npm i typescript
+npx tsc
+tsc --init
+tsc file.ts
+node file.js
+npm install ts-node
+npx ts-node file.ts
+
+datatypes
+arrays -> let names:string[]=[]
+tuple -> let interview:[string,string,number]=[]
+objects  ->let projectDetails:{projectName:string,...}={details}
+enums -> enum projectStatus{
+    inProgress=""
+    complete=""
+    onHold=""
+    }
+interfaces -> interface studentDetails{
+    stuName:string,
+    stuRollNo:number
+}
+let a:studentDetails={stuName:"...",stuRollNo:23}
+console.log("  ",a)
+
+function -> function addTwoNo(a:no,b:no):no{
+    return a+b
+}
+
+try-catch -> 
+function Trail(raiseError:boolean):void{
+    try{
+    if (raiseError){
+    throw new Eror("")
+    }
+    }catch(ex){
+    console.log("",ex)
+    }
+}
+
+
+
+
+
+
+Unix
+
+pwd
+ls, ls -ltr, ll

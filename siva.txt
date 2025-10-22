@@ -1,0 +1,296 @@
+1. Hana threads hung state
+
+Resource Bottlenecks: This is the most common cause.
+
+CPU: The system's CPU is maxed out, and all threads are waiting for CPU time.
+
+I/O: The storage (disk) is a bottleneck, and threads are waiting for I/O operations to complete.
+
+Memory: The system is experiencing high memory utilization, leading to excessive swapping or garbage collection issues.
+
+Database-Specific Problems:
+
+Deadlocks: Two or more threads are waiting for locks that are held by each other, creating a circular dependency.
+
+Long-Running Transactions: An uncommitted transaction that runs for a very long time can block other transactions and prevent garbage collection, leading to performance degradation and eventually a hang.
+
+Inefficient SQL Queries: A badly written query (e.g., a query without proper join conditions or an inefficient execution plan) can consume all system resources and cause other threads to wait.
+
+High Number of MVCC Versions: A very high number of Multi-Version Concurrency Control (MVCC) versions can slow down the system and lead to a hang.
+
+
+Operating System or Hardware Issues:
+File System Issues: The file system where HANA stores its data and logs might be full or corrupted.
+
+Network Problems: Network latency or congestion can affect the communication between the application server and the HANA database.
+
+Hardware Failures: Faulty hardware, such as a failing disk or a memory issue, can cause the system to hang.
+
+
+Troubleshooting Steps:
+Check for alerts, high CPU/memory usage, and long-running statements.
+top or top -H to check CPU and memory usage, and df -h to check for full file systems.
+Threads View: Go to the "Performance" tab in HANA Studio or the "Threads" tile in HANA Cockpit. This is the main place to see what threads are currently running and what state they are in. Look for threads with a long "Duration" or a "State" of blocked.
+
+Blocked Transactions: Check the "Blocked Transactions" view to see if any transactions are holding locks that other transactions are waiting for. The "blocking transaction" is the key to resolving a deadlock or lock wait.
+
+SQL Plan Cache: Analyze the SQL Plan Cache for expensive or long-running SQL statements that might be causing the issue.
+Expensive Statements Trace: If a specific statement is suspected, enable the Expensive Statements Trace to capture detailed information about its execution.
+Analyze Trace Files: The indexserver and nameserver trace files are invaluable. 
+
+Identify and Terminate Blocking Sessions: If you've identified a specific session or transaction that is blocking others, you can try to terminate it using ALTER SYSTEM DISCONNECT SESSION <connection_id>. Be cautious with this, as it may cause data inconsistencies if not handled properly.
+
+Code Optimization: If the problem is caused by a poorly written custom query, it needs to be optimized by an ABAP developer or a HANA expert.
+
+2.MSSQL to oracle data file for selectively tablespace
+
+When performing a heterogeneous migration from an SAP system on MS SQL Server to Oracle, you need to manage the mapping of data to specific Oracle tablespaces. This is not a simple "select and write" action; it's a critical part of the migration process controlled by SWPM (Software Provisioning Manager).
+
+Key Concepts
+Heterogeneous Migration: This is the process of migrating an SAP system where either the Operating System or the Database System (or both) are changed. In your case, you're changing the database from MS SQL Server to Oracle.
+
+SWPM: SWPM is the main tool used for SAP system copies and migrations. It orchestrates the entire process, including the database export from the source system and the import to the target system.
+
+Tablespaces (Oracle): In Oracle, a tablespace is a logical storage unit that corresponds to one or more physical data files. You must define these tablespaces on the target Oracle database before starting the import.
+
+How SWPM Manages the Migration to Tablespaces
+Export Phase (MS SQL Server): SWPM runs the R3load tool on the source system to export the data. R3load reads the data from the MS SQL Server tables and writes it into a set of platform-independent export files. These files contain the table data, but they don't have any specific tablespace information yet.
+
+Schema and DDL Generation: Before the import, you use a tool like SMIGR_CREATE_DDL in the source system (or SWPM automatically handles this) to generate the Data Definition Language (DDL) statements for the target Oracle database. These DDL files define the tables, indexes, and other database objects. It's during this phase that the Oracle-specific structures, including tablespaces, are defined.
+
+Import Phase (Oracle): During the import, SWPM reads the export files and uses the DDL files to create the tables in the new Oracle database. This is where the mapping happens:
+
+You define a tablespace layout for your target Oracle system in SWPM's configuration.
+
+SWPM then uses this layout to create the tables and their corresponding data in the specified tablespaces.
+
+The R3load tool on the target system reads the data from the export files and loads it into the newly created tables within the correct tablespaces.
+
+The Importance of Tablespace Selection
+Performance: Placing different types of data (e.g., master data, transactional data, indexes) into different tablespaces on separate data files can significantly improve I/O performance.
+
+Management: Using different tablespaces for different purposes makes it easier to manage the database, such as performing backups, restores, and monitoring.
+
+Sizing: By carefully defining which tables go into which tablespace, you can plan the sizing of your data files and ensure that you don't run out of space during the import.
+
+The key takeaway is that you don't manually write data to specific data files. Instead, you define a logical tablespace structure for the target Oracle database during the SWPM import phase, and the tool handles the physical data placement automatically.
+
+
+Upgrade:
+1. pre-checks
+ EHP : PAM
+2. Stack.xml
+  NW 
+  EHP
+  TDMS
+  GRC
+  FIORI
+3.manuall compatible
+  TDMS notes 
+4.ECC,BW,SCM,CRM,PI how will you upgrade 
+EHP5 EHP8
+
+5.Parallel process
+
+6. downtime optimizer configuration
+1. standard
+2. advanced
+
+
+new :
+1. standard
+2. downtime optimizer
+   NZDO
+   ZDO
+SUM 2.0 SP6 advanced feature removed and added downtime optimizer
+
+7. SUM 1.0,SUM 2.0 SUM 1.1
+
+   SUM 1.0 < BASIS 740
+   SUM 2.0 > BASIS 750
+   SUM 1.1 JAVA
+
+8. only DMO migration no upgrade 
+Migration_only = 1 
+SUM/abap/bin/SAPup_add.par 
+
+9. SUM version
+  SUM 2.0 SP23 PL7
+  SUM 2.0 SP15 PL3
+10. SGEN 
+Generate ABAP loads on shadow system during uptime  pre-processing
+Start asynchronously in post downtime post-processing
+Generate ABAP loads on shadow system during uptime and start asynchronously in post downtime. (pre&Post processing)
+
+11. configuration phase SPDD and SPAU transport 
+
+12. BIND_patch- configuration
+include additional Support Packages (SPs) for certain software components that might not be part of the standard stack configuration file (Stack XML) generated by the Maintenance Planner.
+on scenario is for HR packages, which often have more frequent updates. 
+
+13. SUM shadow instasnce profile creation 
+    START,INstace 
+    /SUM/system/SID/SYS/profile
+
+14. Split ASCS instace - configuration
+   1. I want use existing ASCS
+   2. SPLIT ASCS - Create new ASCS where SUM runs and will remove after upgrade finish
+
+15. can we ignore releasing open transports in preprocessing phase 
+Upgrade Failure: The SUM process will stop, and you will not be able to continue the update until all conflicts are resolved.
+
+Data and Modification Loss: Unreleased changes, especially those to dictionary objects (handled via SPDD), will be lost or overwritten by the new SAP standard objects. This can lead to system instability and errors.
+
+Inconsistencies: The final system will be in an inconsistent state, as some objects will have been updated while others remain in their old versions. This can cause severe issues after the upgrade is complete.
+
+
+
+
+
+
+
+
+
+
+
+Phases:
+1. Extraction
+  DDIC,DB,SAPserviceSID
+  Scans download directry
+  Extract software
+2. Configuration
+   KEEP database archving
+   Parallel process
+   languages selected in the exports
+   component list
+   export mode - enable - need to select shadow instance no manully
+ 
+3. checks
+/n/ASU/upgrade we have provided access to ABAPERS
+Datbase related check(version,space,issues)
+Db2 table space issue - script db2 -tvf DB6TBSXT.CLP
+
+4. Pre-processing
+ checked inactive objects/open transports
+ 
+5. Execution
+6. Post-Processing
+
+
+Extraction
+Configuration
+Checks
+Pre-processing
+Execution
+Postprocessing
+-----------------------------------------------------------------------------
+Step 1. Extraction
+DDIC username and password
+Identify database & SAP version
+Checks the stack xml file
+Scanning of download directory where all the patches are placed
+Extract files to move to EPS/in
+Check SPAM version. Skip this if SPAM is already in latest version
+<SID>ADM credentials
+Pre-upgrade S-note list implementation
+Checks if the source and target system is valid for update
+Checks SAP system release
+Checks the system profiles
+------------------------------------------------------------------------------
+Step 2. Configuration
+Input parameters for type of upgrade (downtime optimizes, higher complexity, high resource assignment)
+Keep database archiving on
+Execution strategy for transaction SGEN
+Maximum number of processes to be used for load generation. SGEN Processes
+ Batch Process (Uptime) & Batch Process (Downtime)
+Maximum number of DDL processes (Uptime and Downtime)
+Number of parallel import processes (R3trans -Uptime and Downtime)
+Par
+allel Phases (Uptime and downtime)
+Update Instances
+Enhancement package inclusion
+Add-On selection
+Modification Adjustment (SPDD transport request and SPAU transport request)
+-----------------------------------------------------------------------------------
+Step 3. Checks
+Space check in database, if space is Insufficient then extend tablespaces
+with script
+BW checks and phases
+Activation and conversion checks
+Modification support
+Preliminary upgrade processing
+List Locked SAP objects
+-----------------------------------------------------------------------------------
+Step 4. Pre-processing
+
+Check for locked objects
+ABAP Workbench locking
+Run shadow system for preparation of new release (ACT_UPG, PARDIST, SGEN)
+SPDD Adjustments
+Downtime Starts
+-------------------------------------------------------------------------------- 
+ 
+Step 5. Execution
+Merging of shadow and Real Instance
+system upgrade
+Table conversion
+Downtime Complete
+---------------------------------------------------------------------------------
+Step 6. Post-processing 
+SPAU change
+Backup
+Create folder in trans directory (EHPi)
+
+
+
+SUM directory space 
+NZDO: CRR - change record and replay - SLT 
+
+Downtime optimizer-NZDO- MODCR - isu_mx_tavble = 60 GB
+select command
+ijnser update 
+
+/SUM/ABAP/BIN/CRRTABLES.LST
+
+/SUM/ABAP/BIN/control file  -- ISU_MAX_TAB_SIZE = 100 GB
+
+A  A+inser update delete  - A
+
+CRR
+
+
+SPDD:SAP Patch Dictionary Differences
+SPDD is used to adjust modifications to ABAP Dictionary objects.
+Object Types:
+Tables: (Transparent tables, pooled tables, cluster tables, their technical settings, and indexes)
+Structures
+Data Elements
+Domains
+Views
+DDLS objects (introduced in newer releases for CDS views)
+
+preprocessing phase (DDIC_UPG) to allow dictionary adjustments in SUM
+
+SPAU: SAP Patch Adjustment Utilities
+SPAU is used to adjust modifications to Repository objects (also known as Workbench objects).
+Programs (Reports)
+Function Modules
+Classes and Interfaces
+Screens (Dynpros)
+Messages
+Includes
+Menus
+Function Groups
+Documentation
+Text Elements
+SAP Notes implementations (OSS Notes)
+Certain non-data-storing dictionary objects like Type Groups, Table Types, Search Helps, Lock Objects.
+
+
+
+
+
+
+
+
+

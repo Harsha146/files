@@ -1,0 +1,352 @@
+	PERSONAL DETAILS	NAME:	SHEELAM	RAJAVARDHAN REDDY	
+
+			                                                                          				
+		GENDER: Male	
+		DATE OF BIRTH:	05.08.1990	
+                MARITAL STATUS: Married	
+		DATE OF MARRIAGE:23.06.2019
+                BLOOD GROUP: O+ve	
+		PLACE OF BIRTH:	KHAMMAM	
+                STATE OF BIRTH:TELANGANA	
+		PASSPORT DETAILS:	
+		Passport Number Z4199569
+                Date of Issue(22.08.2017)
+                Date of Expiry (21-08-2027)
+                Issued Place: HYDERABAD				
+		PAN CARD NO	CQQPS3015M
+		NAME AS - PAN CARD SEELAM RAJAVARDHAN REDDY
+                Name as per Aadhar card	SHEELAM RAJAVARDHAN REDDY	
+		Aadhar Number	861323280002	
+		NATIONALITY	Indian
+		PERSONAL MOBILE: 9121053122	
+		BANK NAME: HDFC		
+                IFSC Code: HDFC0000240	
+		BANK ACCOUNT NO: 50100229191784		
+                NAME AS PER BANK RECORDS: HDFC BANK LIMITED	
+		UAN: 101689477101				
+
+
+1.What is Hana?
+Ans: an advanced inmemory coloumn oriented relational database management system by SP
+
+Key Benfit: Enable real time processing and analysis of massive volumes data
+Capbility: Suports high spedd transactions and delivers advaced anaytics for actionable insights.
+
+
+2. What are thekey benfits features os SA Hana?
+Datastored in RAM
+Data compression: reduce storage footprint
+cooumn storage: optimized for analytics
+Parallel processing: Faster query exexcution
+
+
+3. What is in memory computing in sap hana?
+Performance boost: siginifically faster processing
+Ram storage: Data stored in main memory
+Traditional storage: Disk based system are slower
+
+4. wht are the types of views in sap hana?
+Attributes views:Master data and dimensions
+analytic views:star schema with measures
+caluculation view:complex logic are modeling
+
+
+5.What is a column store in sap hana?
+coloumn based storage
+data stored vertically by coloumns
+better compression ratios
+faster analytical quries
+
+6. what is diference between sap hana and traditional database?
+
+Traditional RDBMS
+Disk storage
+Row store data
+Slower processing
+
+SAP HANA
+In memory storage
+Coloumn storage data
+High speed analytics
+
+7.what is hana replication modes?
+sync 
+async
+delta shipping
+log reply
+
+8.hana high cpu memory utilization what will do take immeduate action?
+9.If database down, what will be troubleshooting
+
+10.what is the process of hana service starting
+
+Startup Sequence of HANA Services
+
+When the HDB start command is run, the following sequence of services starts:
+
+🟢 a. Nameserver
+
+Central controller of HANA
+
+Starts first
+
+Manages topology, system-wide metadata
+
+🟢 b. Indexserver
+
+Main service for SQL processing
+
+One per tenant (or one in single-container system)
+
+🟢 c. Preprocessor
+
+Handles full-text indexing
+
+Needed for certain search features
+
+🟢 d. Compile Server
+
+Compiles SQLScript procedures
+
+🟢 e. Web Dispatcher
+
+Optional — for web/HTTP-based access
+
+🟢 f. Statistics Server (or integrated into Indexserver in newer versions)
+🟢 g. Daemon
+
+Supervisory service that monitors and restarts services if needed
+
+In multitenant database containers (MDC), the SystemDB starts first, then the tenant databases.
+
+11.If file system full what is the immediate action
+a.check the Full File System df -h
+Free Up Space Immediately
+Delete unnecessary files:
+Old log files (*.log), especially in /usr/sap/trans/tmp or /usr/sap/<SID>/work
+
+Oraarch full --rerun log backup/move to other location
+
+12.If background job all workprocess full, troubleshooting and resolution
+
+Step	T-Code / Tool
+Check active work processes	SM50 / SM66
+Analyze background jobs	SM37
+Check job logs	SM37 (Job Log)
+Check locks	SM12
+Check update requests	SM13
+Check system logs	SM21
+Check dumps	ST22
+
+13.If transport running long time
+
+a. Check STMS – Transport Logs
+Go to T-code STMS > Overview (Import Queue)
+Click on the target system
+Select the transport request and go to:
+Logs (Standard/Import/Action logs)
+Long Text (for errors or delays)
+b.Check SM37 – Background Jobs -RDDIMPDP
+c.Check for Locks – SM12
+d.Check for Dumps – ST22
+Look for dumps related to:
+TIME_OUT
+DDIC_ACTIVATION_FAILED
+SYNTAX_ERROR
+DBSQL_SQL_ERROR
+
+14.Roles type
+
+Role Type	Description
+Single Role	Basic building block containing authorizations
+Composite Role	Collection of multiple single roles
+Derived Role	Inherits permissions from a master (reference) role
+Reference Role	Used only for technical reference; not assigned directly to users
+
+T-Code	Purpose
+PFCG	Role creation and maintenance
+SU01	Assign roles to users
+SUIM	Role and authorization analysis
+SU24	Maintains check indicators for authorization objects
+SU53	Check failed authorizations
+
+15.If any specific tcode taking long time to execute, troubleshooting
+a. ST05 – SQL Trace (Performance at DB Level)
+b.ST12 – Combined Trace (ABAP + SQL)
+c.SM50 – Work Process Monitoring
+Go to SM50
+Observe which work process is executing the T-code
+Check the Action, Table, and Report being accessed
+If it’s stuck or in long wait:
+You can use “Program > Debugging” or “Program > Cancel with core”
+d.ST22 – Dump Analysis
+Check if the T-code is terminating or short-dumping
+Analyze runtime errors for:
+TIME_OUT
+MEMORY_NO_MORE_PAGING
+DBIF_RSQL_SQL_ERROR
+
+16.System refresh
+
+17.Bdls
+BDLS stands for "Batch Data Logical System" conversion. It's a standard SAP transaction used to convert logical system names in a copied system (usually after a system refresh or system copy).
+Run transaction BDLS or enter it in the command box.
+Enter:
+Old Logical System Name (e.g., PRDCLNT100)
+
+New Logical System Name (e.g., QASCLNT300)
+
+Choose test run first (recommended).
+
+Then execute the live conversion.
+
+Monitor runtime — it can take hours on large systems.
+
+Review the log for errors or skipped objects.
+
+18.Upgrade
+SUM (Software Update Manager)
+Key Phases Inside SUM:
+Phase	What Happens
+Extraction	SUM unpacks and checks the upgrade files
+Configuration	Set parameters for upgrade
+Checks	System is scanned for readiness
+Preprocessing	Adjustments before downtime (SPDD needed here)
+Downtime	System is unavailable to users; core upgrade happens
+Postprocessing	Adjustments after upgrade (SPAU needed here)
+
+19.Spdd
+20.Spau
+SPDD: Handles data dictionary objects (tables, structures) and is used before upgrade completion.
+
+SPAU: Handles repository objects and is used after the upgrade.
+
+SPDD is used before upgrade downtime ends, for adjusting dictionary objects.
+
+SPAU is used after the upgrade, for adjusting repository objects (like reports, programs, etc.)
+
+21.Kernel upgrade?
+
+Check current kernel version - sm51 disp+work
+Download new kernel from SAP Support
+SAPEXE.SAR – Kernel executables
+SAPEXEDB.SAR – Database-dependent kernel files 
+Extract SAR files using SAPCAR
+Stop SAP system
+Backup existing kernel dir
+Copy new kernel files to exe dir
+Start SAP system
+Verify version in SM51 or disp+work
+
+Issue	Fix
+SAP doesn’t start	Check dev_w0, dev_disp logs in work dir
+Wrong architecture	Re-download correct .SAR files (check Unicode/OS)
+Permissions denied	Fix with chown and chmod
+
+final soln revert the backup files
+
+22.Missing auth check
+su53
+
+23.linux command Process list
+
+sapcontrol -nr <inst_no> -function GetProcessList
+
+24.Start stop sap
+
+start:
+su - npladm
+HDB start
+startsap
+
+stop:
+su - npladm
+stopsap
+HDB stop
+
+sapcontrol -nr <inst_no> -function GetProcessList
+
+sapcontrol -nr <instance no> -function Start
+sapcontrol -nr <instance no> -function Stop
+
+25.Permission and change ownership
+chmod -R 775 filename
+chown -R sidadm:sapsys file name
+
+26.If memory usage is high what is troubleshooting
+Area	Tool	Action
+OS	top, free, vmstat	Identify OS memory issues
+HANA	HANA Studio / SQL	Identify top consumers
+ABAP	SM50, ST02, ST03N	Kill processes, analyze load
+Cleanup	SPAD, SM21, WE02	Remove old logs/spool
+Tune	RZ11, RZ10	Adjust memory parameters
+
+27.If user not able to login to system, troubleshooting
+User locked status	
+Password expired --Reset password
+Client closed--Open client in SCC4
+Roles missing -Assign via PFCG
+System down -Restart SAP instance  sapcontrol -nr <inst_no> -function GetProcessList
+GUI misconfigured-Correct SAP GUI settings
+
+28.Solution manager ewa reports
+solman workcenter--open url go to ewasessions 
+
+29.Client copy
+✔️ Client xxx must exist (created via SCC4)
+✔️ Sufficient free disk space check the source client size RSSPACE CHECK/RSTABLESIZE
+✔️ Source client (e.g., 000, 100) must be stable
+✔️ No active users in target client
+✔️ You must have SAP_ALL and SAP_NEW roles
+1: Log in to Target Client
+2: Run Transaction SCCL
+3. select profile SAP_ALL/SAP_USER/SAP_CUST/SAP_CUSTV
+SAP_ALL	 Full copy of client including all user, custom, and application data
+SAP_CUST Only configuration/customizing, no master or transactional data
+SAP_USER Only user master data
+SAP_UCSV User, customizing, and selected application data
+
+4: Schedule the Copy--Schedule in Background
+5. Task	Transaction --Check logs SCC3 & SM37 JOB finished status.
+
+30.Cloud connection connector failed with ABAP system?
+
+Ans:Ping/telnet ABAP system from SCC host
+2️⃣  Check ICM services in SMICM
+3️⃣  Verify System Mapping in SCC
+4️⃣  Verify Access Control paths
+5️⃣  Check SCC logs and BTP destination test
+6️⃣  Restart SCC and ABAP ICM if needed
+
+
+31.After kernel upgrade system not what will be the action
+
+Ans:Possible causes:
+
+Wrong kernel version or corrupt files
+
+Missing permissions or ownership issues
+
+Incompatible kernel with OS or DB
+
+Start profile pointing to incorrect paths
+
+Missing dependent libraries
+
+Kernel executables not replaced properly
+
+kindly download correct kernel files or 
+
+final soln we need to revert the backup files.
+
+32.Os and db logs where we check
+
+Ans: Hana Logs /usr/sap/<SID>/HDB<nr>/<host>/trace/
+
+Backup-related logs backup.log
+
+alert log (includes errors, warnings, threshold alerts) alert_<SID>.log
+
+logmode:Must be 'normal' for log backups to work. In 'overwrite' mode, logs are reused, not backed up.
+
+Log Segments:Only segments that are fully backed up and not in use can be reclaimed.

@@ -1,0 +1,95 @@
+Day:01
+a. Identify and share the other collection classes under List, Set Interface and their usage.
+b. Two Differences between Collection and Collections
+c. Two Differences between Array and List
+d. Three real examples for unordered, ordered, sorted collection.
+
+
+Day-02. 
+In todays challenge, let us get an  Introduction to List and Queue Interface and their implementation classes - ArrayList, LinkedList, Iterator, ListIterator, PriorityQueue
+
+Day:02 Tasks
+
+I have a list of 10 names. 
+1.
+ a. which type of collection is best to retrieve the name in an index?
+ b. The method to get the name in index position five - 
+ c. The method to change the name in index position 2
+2. Get the names that has the character 'a' and store those names in a different list, sort them and print it
+3. Remove the names that start with a specific letter 'S' from a list, convert to uppercase, sort and print
+
+4. Iterate through the names and get the names that ends with 'e' and remove the duplicates, store them in a different list. print only the last 2 elements
+5. Reverse each name in the list and print the names in sorted manner - as 'Priya'- ayirP
+
+I have a list of 10 integer values  
+6. 
+ a. Which type of collection is best to insert a number in first position?
+ b. Which method throws exception if the list is empty?
+ c. Which method returns a special value if the list is empty?
+ d. What exception is thrown if the list is empty? 
+
+7. Iterate thru the list and get only the even numbers, store in another list(name is evennumbers) sort them and print it
+
+8. Iterate thru the list and get the square of each number, check if the number is less than 500, if yes store those numbers in a list(name is squarenumber)   sort them and print it
+
+9. Iterate thru the list and calculate the sum and average of numbers and print it
+10. Iterate thru the list and remove the duplicate numbers and print it descending order
+
+bonus
+Create a LinkedList with single characters as 'y','a','d','t','a','e','r',g' and make it behave as LIFO
+
+Today is Day-03. 
+In todays challenge, let us learn to add custom objects to an ArrayList
+
+Day:03 Tasks
+
+1. Choose a domain model of your choice Try one or both
+
+Doctor - doctorId, doctorName, experience, speciality, fees
+Get the list of doctors by speciality -  print the doctor names in upper case
+Get the list of doctors by speciality and experience  - print the names and fees
+
+Book- bookId, title, author, price, category
+Get the list of books by author  - print  only the titles(List is of type String)
+Get the list of books by category -  print the title and author
+Get the list of books by title starting with and price less than - print the complete book
+
+Day:04 Tasks
+Basic
+1.a HashSet with Integer values clone it to another HashSet .
+2. a HashSet with String names convert a HashSet to a TreeSet
+3. a HashSet with String names, reverse the names and create a reverse order view of the elements
+4a. find the numbers less than 50 in TreeSet
+4b. find the numbers greater than 50 in TreeSet
+5a. In  a TreeSet of Integer values, get the element which is greater than or = to the given element.
+5b. In a TreeSet of Integer values, get the element which is less than or = to the given element.
+6a. In a TreeSet of Integer values, get the element strictly greater than the given element.
+6b. In a TreeSet of Integer values, get the element strictly lesser than the given element.
+7. In a TreeSet with names, reverse and print it
+8. In a TreeSet with names, retrieve and remove the first element and last element of a tree set.
+9. In a TreeSet with names, print the first and the last element of a tree set.
+10. Write a program to remove duplicate strings from an array and store the unique strings in a HashSet.
+
+Advanced
+11. Given two HashSet with course names webcourses
+HashSet web = new HashSet (Arrays.asList("HTML","CSS","ANGULAR","REACT"));
+HashSetfullstack = new HashSet(Arrays.asList("HTML","Spring","Java","REACT"));
+
+ a. compare the sets and retain elements that are the same  output: web[HTML,REACT]
+ b. difference (elements that are in one set but not both)print them output: [Spring, Java, CSS]
+
+12. Write a program that reads a paragraph of text, splits it into words, and uses a HashSet to count the number of distinct words
+ Input: "Java is fun. Java is powerful."
+ Output: count: 5 distinct words: [Java, is, fun, powerful]
+
+13. Write a program to group strings by their first letter using a TreeSet.
+Input is a list: ["apple", "banana", "apricot", "cherry", "blueberry"]
+Output should be 3 sets as: ["apple", "apricot"],  ["banana", "blueberry"], ["cherry"] 
+
+14.Write a program to find the longest string from a set and store all strings of the same  length in a HashSet.
+Input Example: ["java", "javascript", "python", "kotlin","react","scss"]
+Output: prints javascript and the set with strings of same length["python","kotlin","react"] ["java","scss"]
+
+15.Write a program to remove all strings from a HashSet that start with a specific letter (e.g., 'a').
+Input: ["apple", "banana", "avocado", "cherry"]
+Output (remove 'a'): ["banana", "cherry"]
